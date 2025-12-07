@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+
+<section class="max-w-6xl mx-auto px-6 py-16">
+
+    <!-- Back Button -->
+    <a href="/projects/"
+       class="inline-block mb-8 px-5 py-2 rounded-full font-semibold border border-[var(--pink)] text-[var(--pink)] hover:bg-[var(--pink)] hover:text-white transition">
+        ← Back to Projects
+    </a>
+
+    <!-- Main Project Image -->
+    <img src="{{ project.image.url }}" 
+         class="w-full rounded-2xl shadow-2xl mb-10 border-4 border-[var(--yellow)]" />
+
+    <!-- Title -->
+    <h1 class="text-4xl md:text-5xl font-extrabold text-[var(--pink)] mb-6">
+        {{ project.title }}
+    </h1>
+
+    <!-- Description -->
+    <p class="text-lg leading-relaxed mb-10 text-[var(--dark)]">
+        {{ project.description }}
+    </p>
+
+    <!-- Tech Stack Section -->
+    <div class="mb-10">
+        <h3 class="text-2xl font-bold mb-4 text-[var(--pink)]">Tech Stack Used</h3>
+        <div class="flex flex-wrap gap-3">
+            {% for tech in tech_list %}
+                <span class="px-4 py-2 bg-[var(--yellow)] text-[var(--dark)] rounded-full font-semibold shadow">
+                {{ tech }}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Live Demo + GitHub Buttons -->
+    <div class="flex gap-6 mt-12">
+
+        {% if project.demo_link %}
+        <a href="{{ project.demo_link }}" target="_blank"
+           class="px-8 py-3 rounded-full font-bold text-white shadow-lg hover:opacity-90 transition"
+           style="background: var(--pink);">
+            🔗 Live Demo
+        </a>
+        {% endif %}
+
+        {% if project.github_link %}
+        <a href="{{ project.github_link }}" target="_blank"
+           class="px-8 py-3 rounded-full font-bold border-2 border-[var(--pink)] text-[var(--pink)] hover:bg-[var(--pink)] hover:text-white transition">
+            💻 GitHub Code
+        </a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

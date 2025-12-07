@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-6 pt-10 pb-24">
+
+    <!-- PAGE TITLE -->
+    <h1 class="text-5xl font-extrabold mb-12 text-[var(--pink)]">
+        My Projects
+    </h1>
+
+    <!-- PROJECT GRID -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+        {% for p in projects %}
+        <a href="{{ p.slug }}/" class="group block">
+
+            <div class="overflow-hidden rounded-2xl shadow-xl border border-[var(--yellow)]">
+                <img src="{{ p.image.url }}" 
+                     class="w-full h-60 object-cover group-hover:scale-110 transition duration-500" />
+            </div>
+
+            <h3 class="text-2xl font-bold mt-4 text-[var(--dark)]">
+                {{ p.title }}
+            </h3>
+
+            <p class="opacity-80 text-sm">
+                {{ p.tech_stack }}
+            </p>
+
+            <!-- Yellow underline on hover -->
+            <div class="h-1 w-0 bg-[var(--pink)] mt-2 group-hover:w-full transition-all"></div>
+
+        </a>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

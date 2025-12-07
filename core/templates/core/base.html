@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Theme Colors -->
+    <style>
+        :root {
+            --yellow: #FFD93D;
+            --pink:   #FF4F9A;
+            --dark:   #1A1A1A;
+            --light:  #FFF7E6;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[var(--light)] text-[var(--dark)]">
+
+    <!-- Navbar Include -->
+    {% include 'core/includes/navbar.html' %}
+
+    <!-- Page Content -->
+    <div class="pt-24">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer Include -->
+    {% include 'core/includes/footer.html' %}
+
+</body>
+</html>

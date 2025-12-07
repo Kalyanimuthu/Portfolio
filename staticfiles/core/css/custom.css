@@ -1,0 +1,127 @@
+/* ----------------------------------------------
+   THEME COLORS (GLOBAL VARIABLES)
+---------------------------------------------- */
+:root {
+    --yellow: #FFD93D;
+    --pink: #FF4F9A;
+    --dark: #1A1A1A;
+    --light: #FFF7E6;
+}
+
+/* Global font */
+body {
+    font-family: "Lato", sans-serif;
+}
+
+
+/* ----------------------------------------------
+   SMOOTH ANIMATIONS
+---------------------------------------------- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.7s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scale-hover {
+    transition: transform 0.3s ease;
+}
+
+.scale-hover:hover {
+    transform: scale(1.03);
+}
+
+
+/* ----------------------------------------------
+   BUTTON STYLES
+---------------------------------------------- */
+.btn-pink {
+    background: var(--pink);
+    color: white;
+    padding: 12px 28px;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 6px 12px rgba(255, 79, 154, 0.25);
+    transition: opacity 0.3s ease;
+}
+
+.btn-pink:hover {
+    opacity: 0.85;
+}
+
+.btn-yellow {
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 12px 28px;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 6px 12px rgba(255, 217, 61, 0.3);
+    transition: opacity 0.3s ease;
+}
+
+.btn-yellow:hover {
+    opacity: 0.85;
+}
+
+
+/* ----------------------------------------------
+   CARD EFFECTS
+---------------------------------------------- */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid var(--pink);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--yellow);
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+/* ----------------------------------------------
+   IMAGE STYLES
+---------------------------------------------- */
+.image-rounded {
+    border-radius: 18px;
+    border: 4px solid var(--yellow);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.image-zoom {
+    transition: transform 0.5s ease;
+}
+
+.image-zoom:hover {
+    transform: scale(1.1);
+}
+
+
+/* ----------------------------------------------
+   UTILITY CLASSES
+---------------------------------------------- */
+.text-pink { color: var(--pink); }
+.text-yellow { color: var(--yellow); }
+.bg-pink { background: var(--pink); }
+.bg-yellow { background: var(--yellow); }
+
+.border-pink { border-color: var(--pink); }
+.border-yellow { border-color: var(--yellow); }
+
+.shadow-pink {
+    box-shadow: 0 6px 20px rgba(255, 79, 154, 0.3);
+}
+
+.shadow-yellow {
+    box-shadow: 0 6px 20px rgba(255, 217, 61, 0.35);
+}
